@@ -35,12 +35,12 @@ header.solid{background:rgba(247,244,238,.94);backdrop-filter:blur(10px);color:v
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,26,22,.35) 0%,rgba(20,26,22,.1) 40%,rgba(20,26,22,.45) 100%)}
 .hero-in{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 24px}
 .hero h1{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(64px,13vw,168px);letter-spacing:.24em;margin-right:-.24em;line-height:1}
-.hero .sub{margin-top:22px;font-size:12px;letter-spacing:.42em;text-transform:uppercase;opacity:.9}
+.hero .sub{margin-top:26px;font-size:clamp(14px,1.5vw,18px);font-weight:400;letter-spacing:.34em;text-transform:uppercase;text-shadow:0 1px 12px rgba(0,0,0,.45)}
 .hero h1{opacity:0;animation:fadeUp 1.6s ease-out .3s forwards}
 .smoky span{display:inline-block;opacity:0;filter:blur(8px);transform:scale(1.4);animation:smoky 2.2s ease-out forwards}
 @keyframes smoky{to{opacity:1;filter:blur(0);transform:none}}
 @keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-.hero .tagline{animation:fadeUp 1.4s ease-out 3.6s both;margin-top:30px;font-size:clamp(16px,2vw,19px)}
+.hero .tagline{animation:fadeUp 1.4s ease-out 3.6s both;margin-top:28px;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(22px,2.6vw,32px);letter-spacing:.02em;text-shadow:0 1px 14px rgba(0,0,0,.5)}
 .scroll{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);z-index:2;font-size:11px;letter-spacing:.3em;opacity:.8;text-decoration:none}
 .scroll::after{content:"";display:block;width:1px;height:36px;background:currentColor;margin:10px auto 0;animation:line 2.2s ease-in-out infinite}
 @keyframes line{0%,100%{transform:scaleY(.3);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}}
@@ -164,7 +164,7 @@ footer a{text-decoration:none;border-bottom:1px solid var(--line)}
   <div class="hero-in">
    <h1>NESHA</h1>
    <p class="sub smoky" aria-label="Product of New Zealand">Product of New Zealand</p>
-   <p class="tagline">처음 그대로, 순하게.</p>
+   <p class="tagline">Gentle, from the very beginning.</p>
   </div>
   <a class="scroll" href="#story">SCROLL</a>
  </div>

@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NESHA — Gentle, from the very beginning</title>
-<meta name="claude:search" content="Website for NESHA, a fragrance-free baby skincare brand in preparation. Visitors scroll through a full-screen film hero and a 3D product sequence of a pump wash bottle and a cream tube, in sage green and cream with large editorial serif type. Also a landing page and brand site mock.">
+<meta name="claude:search" content="Website for NESHA, a fragrance-free baby skincare brand in preparation. Visitors start on a full-screen film, then see each product alone in its own colour world with a giant word behind it and floating ingredients, then ingredient cards that slide sideways and a 3D product sequence of a pump wash bottle and a cream tube, in sage green and cream with large editorial serif type. Also a landing page and brand site mock.">
 <meta name="description" content="NESHA는 뉴질랜드 원료로 만드는 무향료 스킨케어입니다. 가장 연약한 아기 피부를 위한 N°0 Origin으로 시작합니다.">
 <meta name="theme-color" content="#f6f2ea">
 <link rel="canonical" href="https://neshaofficial.com/">
@@ -248,6 +248,90 @@ footer a{border-bottom:1px solid var(--line)}
  .mk-meter{bottom:8px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}#hero h1 .l>span{transform:none}.hero .ko,#hero .cta{opacity:1}.big .w{opacity:1}}
+
+/* ===== v3 — product stage (inspired by colour-world skincare stores) ===== */
+.pstage{position:relative;height:100vh;height:100svh;min-height:640px;overflow:hidden;isolation:isolate}
+.world{position:absolute;inset:0;transition:opacity 1.2s ease}
+.w0{background:radial-gradient(70% 70% at 58% 45%,#eef3ea 0,#dfe7d9 55%,#cfdbc8 100%)}
+.w1{background:radial-gradient(70% 70% at 58% 45%,#fbf4e8 0,#efe4d2 55%,#e2d3b9 100%);opacity:0}
+.pstage[data-p="1"] .w1{opacity:1}
+.giant{position:absolute;left:0;right:0;top:50%;transform:translateY(-54%);text-align:center;font-family:var(--serif);font-weight:300;font-size:clamp(110px,22vw,380px);line-height:.8;letter-spacing:-.02em;pointer-events:none;white-space:nowrap;z-index:1}
+.giant span{position:absolute;left:0;right:0;transition:opacity 1s ease,transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.g0{color:rgba(74,100,80,.13)}.g1{color:rgba(138,109,59,.13);opacity:0;transform:translateY(6%)}
+.pstage[data-p="1"] .g0{opacity:0;transform:translateY(-6%)}.pstage[data-p="1"] .g1{opacity:1;transform:none}
+.prod{position:absolute;left:50%;top:50%;width:min(50vh,460px);aspect-ratio:900/1300;transform:translate(-50%,-48%);z-index:2;opacity:0;transition:opacity .9s ease,transform 1.2s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.prod.p0{transform:translate(-50%,-44%)}
+.prod.on{opacity:1;transform:translate(-50%,-50%)}
+.pimg{position:relative;z-index:2;width:100%;height:auto;display:block;filter:drop-shadow(0 40px 34px rgba(31,42,36,.22));animation:bob 6s ease-in-out infinite}
+.prod::after{content:"";position:absolute;left:18%;right:18%;bottom:6%;height:7%;border-radius:50%;background:rgba(31,42,36,.22);filter:blur(14px);z-index:1}
+@keyframes bob{50%{transform:translateY(-10px)}}
+.floats{position:absolute;inset:-30% -60%;z-index:3}
+.fl{position:absolute;left:var(--x);top:var(--y);width:var(--s);transform:translate(-50%,-50%) rotate(var(--r)) translate3d(calc(var(--mx,0)*var(--z)*24px),calc(var(--my,0)*var(--z)*18px),0);filter:drop-shadow(0 10px 12px rgba(31,42,36,.16));transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.fl svg{display:block;width:100%;height:auto;animation:drift 7s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes drift{50%{transform:translateY(-14px) rotate(6deg)}}
+.pinfo{position:absolute;left:max(40px,calc((100vw - 1280px)/2 + 40px));bottom:clamp(40px,8vh,90px);z-index:4;width:min(400px,32vw)}
+.pi{display:none}.pi.on{display:block;animation:rise .9s cubic-bezier(.2,.7,.2,1)}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.pi h1{margin:12px 0 10px;line-height:1}
+.pi h1 .display{display:block;font-size:clamp(44px,4.6vw,72px)}
+.pi h1 .ko{display:block;font-family:var(--sans);font-size:15px;font-weight:500;color:var(--soft);margin-top:10px;letter-spacing:0}
+.pi p{color:var(--soft);font-size:15px;line-height:1.7}
+.chips{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.chips li{font-size:12.5px;font-weight:500;padding:6px 12px;border-radius:999px;background:rgba(251,249,244,.75);color:var(--ink)}
+.pcta{display:inline-flex;align-items:center;gap:10px;margin-top:22px;min-height:50px;padding:0 22px 0 18px;border-radius:999px;background:var(--forest);color:#f6f2ea;font-size:14px;font-weight:500;transition:background .3s,transform .3s}
+.pcta:hover{background:#2a3a2f;transform:translateY(-2px)}.pcta b{font-weight:600;font-size:12.5px;color:#c9d6c1}
+.pcta:focus-visible,.pdot:focus-visible{outline:2px solid #c9a96e;outline-offset:3px}
+.pnav{position:absolute;right:max(40px,calc((100vw - 1280px)/2 + 40px));bottom:clamp(40px,8vh,90px);z-index:4;display:flex;gap:10px}
+.pdot{all:unset;box-sizing:border-box;cursor:pointer;min-width:84px;min-height:44px;padding:8px 0;display:flex;flex-direction:column;gap:8px;font-size:12px;font-weight:600;letter-spacing:.14em;color:var(--soft)}
+.pdot i{display:block;height:2px;border-radius:2px;background:rgba(31,42,36,.15);position:relative;overflow:hidden}
+.pdot i::after{content:"";position:absolute;inset:0;width:0;background:var(--forest)}
+.pdot.on{color:var(--ink)}.pdot.on i::after{animation:fillbar var(--hold,7s) linear forwards}
+.pstage.paused .pdot.on i::after{animation:none;width:100%}
+@keyframes fillbar{to{width:100%}}
+.pnote{position:absolute;left:0;right:0;bottom:14px;text-align:center;font-size:11.5px;color:var(--soft);z-index:4}
+/* ingredients — cards slide sideways as you scroll */
+.ings{position:relative;height:300vh;background:var(--cream);padding:0}
+.ings-sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:44px}
+.ings-head h2{font-size:clamp(30px,3.6vw,52px);margin:14px 0 8px}.ings-head p{color:var(--soft);max-width:34em}
+.ings-track{display:flex;gap:22px;padding-left:max(40px,calc((100vw - 1280px)/2 + 40px));will-change:transform}
+.ing{flex:none;width:clamp(260px,24vw,340px);min-height:400px;border-radius:26px;background:var(--bg);padding:28px 26px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.ing .art{position:absolute;right:-14px;top:-10px;width:140px;opacity:.95;transform:rotate(-12deg)}
+.ing .art svg{width:100%;height:auto}
+.ing .n{font-family:var(--serif);font-size:15px;letter-spacing:.14em;color:var(--ink2)}
+.ing h3{font-family:var(--serif);font-weight:400;font-size:34px;line-height:1.05;margin-top:auto;color:var(--ink)}
+.ing .ko{font-size:13.5px;font-weight:500;color:var(--ink2);margin:6px 0 12px}
+.ing p:not(.ko){font-size:14.5px;color:#3e4a43;line-height:1.7}
+.ing .tag{margin-top:16px;align-self:flex-start;font-size:11.5px;font-weight:600;letter-spacing:.06em;padding:5px 11px;border-radius:999px;background:rgba(251,249,244,.7);color:var(--ink2)}
+/* film band */
+.band{position:relative;height:88vh;min-height:520px;margin:12px;border-radius:36px;overflow:hidden;background:#3c4c40;color:#fbf9f4;padding:0}
+.band-film{position:absolute;inset:0}
+.band video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 2.4s ease-in-out;filter:saturate(.78) brightness(.92)}
+.band video.on{opacity:1}
+.band::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,40,33,.15),rgba(30,40,33,.55))}
+.band-in{position:absolute;left:0;right:0;bottom:clamp(40px,9vh,90px);z-index:2;text-align:center;padding:0 22px}
+.band .k{font-size:clamp(28px,3.8vw,52px)}.band .en{font-family:var(--serif);font-style:italic;font-size:22px;opacity:.9;margin-top:10px}
+/* shelf of colour cards */
+.shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:50px}
+.shelf-c{position:relative;border-radius:26px;padding:28px 28px 30px;min-height:380px;display:flex;flex-direction:column;background:linear-gradient(160deg,var(--c),var(--c2));transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.shelf-c:hover{transform:translateY(-6px)}
+.shelf-c .pill{align-self:flex-start;background:rgba(251,249,244,.75)}.shelf-c .pill.first{background:var(--forest);color:#f6f2ea}
+.shelf-c strong{font-family:var(--serif);font-weight:300;font-size:clamp(52px,5vw,78px);line-height:.95;margin-top:auto}
+.shelf-c p{font-size:15px;color:#33403a;margin-top:14px}
+.shelf-c .arr{margin-top:14px;font-size:12.5px;font-weight:600;color:var(--forest)}
+@media (max-width:860px){
+ .pstage{min-height:700px}
+ .prod{top:31%;width:min(30vh,250px)}
+ .giant{top:31%;font-size:30vw}
+ .pinfo{left:22px;right:22px;width:auto;bottom:86px}
+ .pi h1 .display{font-size:40px}.pi p{font-size:14px}
+ .pnav{left:22px;right:auto;top:78px;bottom:auto;gap:8px;flex-direction:column}.pdot{min-width:44px;min-height:36px;gap:5px}.pnote{left:22px;right:22px;bottom:16px;text-align:left;font-size:11px}
+ .pinfo{bottom:44px}
+ .floats{inset:-20% -40%}
+ .ing{width:76vw;min-height:380px}
+ .band{border-radius:26px;margin:8px;height:74vh}
+ .shelf{grid-template-columns:1fr}.shelf-c{min-height:280px}
+}
+@media (prefers-reduced-motion:reduce){.pimg,.fl svg{animation:none}.ings{height:auto}.ings-sticky{position:relative;height:auto;padding:100px 0}.ings-track{overflow-x:auto;transform:none!important;padding-bottom:16px}}
 </style>
 </head>
 <body>
@@ -255,7 +339,8 @@ footer a{border-bottom:1px solid var(--line)}
  <div class="nav">
   <a class="logo" href="#top" aria-label="NESHA 홈">NESHA</a>
   <ul>
-   <li><a href="#origin">N°0 Origin</a></li>
+   <li><a href="#products">N°0 Origin</a></li>
+   <li><a href="#ingredients">Ingredients</a></li>
    <li><a href="#story">Story</a></li>
    <li><a href="#promise">Promise</a></li>
    <li><a href="#ritual">Ritual</a></li>
@@ -264,7 +349,7 @@ footer a{border-bottom:1px solid var(--line)}
   <div class="nav-r"><a class="ig-mini" href="https://www.instagram.com/nesha_hq/" target="_blank" rel="noopener" aria-label="NESHA 인스타그램 @nesha_hq (새 창)"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg></a><button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mnav">MENU</button></div>
  </div>
  <nav class="mnav" id="mnav" aria-label="모바일 메뉴" hidden>
-  <a href="#origin">N°0 Origin <span>첫 두 제품</span></a>
+  <a href="#products">N°0 Origin <span>첫 두 제품</span></a>
   <a href="#story">Story <span>브랜드 이야기</span></a>
   <a href="#promise">Promise <span>약속</span></a>
   <a href="#ritual">Ritual <span>사용법</span></a>
@@ -293,11 +378,34 @@ footer a{border-bottom:1px solid var(--line)}
     </div>
     <div class="cta">
      <a class="ig-cta" href="https://www.instagram.com/nesha_hq/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg><span>인스타그램에서 먼저 만나기</span><b>@nesha_hq</b></a>
-     <small>Scroll to open N°0 ↓</small>
+     <small><a href="#products">Scroll to meet N°0 ↓</a></small>
     </div>
    </div>
   </div>
   <span class="cue">SCROLL</span>
+ </section>
+
+ <section class="pstage" id="products" aria-label="NESHA N°0 Origin" data-p="0">
+  <div class="worlds" aria-hidden="true"><span class="world w0"></span><span class="world w1"></span></div>
+  <p class="giant" aria-hidden="true"><span class="g0">GENTLE</span><span class="g1">BARRIER</span></p>
+  <div class="prod p0 on" aria-hidden="false">
+   <div class="floats"><i class="fl" style="--x:18%;--y:30%;--s:86px;--r:-20deg;--d:0s;--z:1.2"><svg viewBox="0 0 60 40"><defs><radialGradient id="go" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#f4e6c6"/><stop offset=".7" stop-color="#ddc796"/><stop offset="1" stop-color="#c7ac74"/></radialGradient></defs><path d="M6 22 C 4 10 22 2 36 4 C 52 6 58 16 54 24 C 50 34 30 38 18 34 C 10 31 7 28 6 22Z" fill="url(#go)"/><path d="M14 20 C 24 14 38 14 48 18" stroke="#b99a62" stroke-width="1" fill="none" opacity=".5"/></svg></i><i class="fl" style="--x:74%;--y:22%;--s:64px;--r:30deg;--d:-2s;--z:0.8"><svg viewBox="0 0 60 40"><defs><radialGradient id="go" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#f4e6c6"/><stop offset=".7" stop-color="#ddc796"/><stop offset="1" stop-color="#c7ac74"/></radialGradient></defs><path d="M6 22 C 4 10 22 2 36 4 C 52 6 58 16 54 24 C 50 34 30 38 18 34 C 10 31 7 28 6 22Z" fill="url(#go)"/><path d="M14 20 C 24 14 38 14 48 18" stroke="#b99a62" stroke-width="1" fill="none" opacity=".5"/></svg></i><i class="fl" style="--x:28%;--y:66%;--s:46px;--r:0deg;--d:-1s;--z:1"><svg viewBox="0 0 40 52"><defs><radialGradient id="gd" cx=".38" cy=".55" r=".7"><stop offset="0" stop-color="#ffffff" stop-opacity=".95"/><stop offset=".6" stop-color="#e3ece0" stop-opacity=".7"/><stop offset="1" stop-color="#b8c9b4" stop-opacity=".8"/></radialGradient></defs><path d="M20 2 C 30 16 38 26 38 34 A18 18 0 0 1 2 34 C 2 26 10 16 20 2Z" fill="url(#gd)"/><ellipse cx="13" cy="33" rx="4" ry="7" fill="#fff" opacity=".8"/></svg></i><i class="fl" style="--x:80%;--y:62%;--s:38px;--r:0deg;--d:-3s;--z:0.6"><svg viewBox="0 0 40 52"><defs><radialGradient id="gd" cx=".38" cy=".55" r=".7"><stop offset="0" stop-color="#ffffff" stop-opacity=".95"/><stop offset=".6" stop-color="#e3ece0" stop-opacity=".7"/><stop offset="1" stop-color="#b8c9b4" stop-opacity=".8"/></radialGradient></defs><path d="M20 2 C 30 16 38 26 38 34 A18 18 0 0 1 2 34 C 2 26 10 16 20 2Z" fill="url(#gd)"/><ellipse cx="13" cy="33" rx="4" ry="7" fill="#fff" opacity=".8"/></svg></i><i class="fl" style="--x:64%;--y:78%;--s:54px;--r:-40deg;--d:-4s;--z:1.4"><svg viewBox="0 0 60 40"><defs><radialGradient id="go" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#f4e6c6"/><stop offset=".7" stop-color="#ddc796"/><stop offset="1" stop-color="#c7ac74"/></radialGradient></defs><path d="M6 22 C 4 10 22 2 36 4 C 52 6 58 16 54 24 C 50 34 30 38 18 34 C 10 31 7 28 6 22Z" fill="url(#go)"/><path d="M14 20 C 24 14 38 14 48 18" stroke="#b99a62" stroke-width="1" fill="none" opacity=".5"/></svg></i><i class="fl" style="--x:12%;--y:48%;--s:30px;--r:0deg;--d:-5s;--z:0.5"><svg viewBox="0 0 40 52"><defs><radialGradient id="gd" cx=".38" cy=".55" r=".7"><stop offset="0" stop-color="#ffffff" stop-opacity=".95"/><stop offset=".6" stop-color="#e3ece0" stop-opacity=".7"/><stop offset="1" stop-color="#b8c9b4" stop-opacity=".8"/></radialGradient></defs><path d="M20 2 C 30 16 38 26 38 34 A18 18 0 0 1 2 34 C 2 26 10 16 20 2Z" fill="url(#gd)"/><ellipse cx="13" cy="33" rx="4" ry="7" fill="#fff" opacity=".8"/></svg></i></div>
+   <img class="pimg" src="p_wash.png" alt="NESHA N°0 Origin 젠틀 워시 펌프 용기 (출시 전 렌더링)" width="900" height="1300">
+  </div>
+  <div class="prod p1" aria-hidden="true">
+   <div class="floats"><i class="fl" style="--x:20%;--y:26%;--s:84px;--r:10deg;--d:0s;--z:1.2"><svg viewBox="0 0 60 60"><g fill="#fffdf8" stroke="#eadfcd" stroke-width=".6"><ellipse cx="30" cy="15" rx="10" ry="13"/><ellipse cx="44" cy="25" rx="10" ry="13" transform="rotate(72 44 25)"/><ellipse cx="39" cy="42" rx="10" ry="13" transform="rotate(144 39 42)"/><ellipse cx="21" cy="42" rx="10" ry="13" transform="rotate(216 21 42)"/><ellipse cx="16" cy="25" rx="10" ry="13" transform="rotate(288 16 25)"/></g><circle cx="30" cy="30" r="6" fill="#c9965a"/><g fill="#8a5a2e"><circle cx="27" cy="28" r="1"/><circle cx="33" cy="29" r="1"/><circle cx="30" cy="33" r="1"/></g></svg></i><i class="fl" style="--x:76%;--y:24%;--s:80px;--r:-8deg;--d:-2s;--z:0.9"><svg viewBox="0 0 60 44"><defs><radialGradient id="gc" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#f6efe1"/><stop offset="1" stop-color="#e2d5bd"/></radialGradient></defs><path d="M4 38 C 2 26 12 22 20 22 C 18 12 28 4 36 10 C 40 4 52 8 50 18 C 58 20 60 32 54 38 Z" fill="url(#gc)"/></svg></i><i class="fl" style="--x:82%;--y:60%;--s:58px;--r:-30deg;--d:-1s;--z:0.7"><svg viewBox="0 0 60 60"><g fill="#fffdf8" stroke="#eadfcd" stroke-width=".6"><ellipse cx="30" cy="15" rx="10" ry="13"/><ellipse cx="44" cy="25" rx="10" ry="13" transform="rotate(72 44 25)"/><ellipse cx="39" cy="42" rx="10" ry="13" transform="rotate(144 39 42)"/><ellipse cx="21" cy="42" rx="10" ry="13" transform="rotate(216 21 42)"/><ellipse cx="16" cy="25" rx="10" ry="13" transform="rotate(288 16 25)"/></g><circle cx="30" cy="30" r="6" fill="#c9965a"/><g fill="#8a5a2e"><circle cx="27" cy="28" r="1"/><circle cx="33" cy="29" r="1"/><circle cx="30" cy="33" r="1"/></g></svg></i><i class="fl" style="--x:24%;--y:70%;--s:70px;--r:-24deg;--d:-3s;--z:1.1"><svg viewBox="0 0 60 30"><path d="M2 15 C 14 0 40 0 58 15 C 40 30 14 30 2 15Z" fill="#7f9779"/><path d="M4 15 H56" stroke="#5f775a" stroke-width="1"/></svg></i><i class="fl" style="--x:64%;--y:80%;--s:56px;--r:12deg;--d:-4s;--z:1.3"><svg viewBox="0 0 60 44"><defs><radialGradient id="gc" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#f6efe1"/><stop offset="1" stop-color="#e2d5bd"/></radialGradient></defs><path d="M4 38 C 2 26 12 22 20 22 C 18 12 28 4 36 10 C 40 4 52 8 50 18 C 58 20 60 32 54 38 Z" fill="url(#gc)"/></svg></i><i class="fl" style="--x:10%;--y:52%;--s:40px;--r:40deg;--d:-5s;--z:0.5"><svg viewBox="0 0 60 60"><g fill="#fffdf8" stroke="#eadfcd" stroke-width=".6"><ellipse cx="30" cy="15" rx="10" ry="13"/><ellipse cx="44" cy="25" rx="10" ry="13" transform="rotate(72 44 25)"/><ellipse cx="39" cy="42" rx="10" ry="13" transform="rotate(144 39 42)"/><ellipse cx="21" cy="42" rx="10" ry="13" transform="rotate(216 21 42)"/><ellipse cx="16" cy="25" rx="10" ry="13" transform="rotate(288 16 25)"/></g><circle cx="30" cy="30" r="6" fill="#c9965a"/><g fill="#8a5a2e"><circle cx="27" cy="28" r="1"/><circle cx="33" cy="29" r="1"/><circle cx="30" cy="33" r="1"/></g></svg></i></div>
+   <img class="pimg" src="p_cream.png" alt="NESHA N°0 Origin 배리어 크림 튜브 (출시 전 렌더링)" width="900" height="1300" loading="lazy">
+  </div>
+  <div class="pinfo">
+   <div class="pi p0 on"><span class="eyebrow">N°0 Origin — 01 · 영아 세정</span><h1><span class="display">Gentle Wash</span><span class="ko">젠틀 워시</span></h1><p>향료 없이, 약산성을 목표로 한 순한 거품. 아기 피부가 당기지 않도록 부드럽게 씻어 냅니다.</p><ul class="chips"><li>250ml 펌프 (예정)</li><li>무향료 · 무색소</li><li>콜로이달 오트밀</li></ul></div>
+   <div class="pi p1"><span class="eyebrow">N°0 Origin — 02 · 보습 · 피부 장벽</span><h1><span class="display">Barrier Cream</span><span class="ko">배리어 크림</span></h1><p>건조해지기 쉬운 아기 피부를 위해, 뉴질랜드 라놀린과 오트를 연구하고 있는 보습 크림입니다.</p><ul class="chips"><li>100ml 튜브 (예정)</li><li>무향료 · 무색소</li><li>NZ 라놀린 · 시어버터</li></ul></div>
+   <a class="pcta" href="https://www.instagram.com/nesha_hq/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg><span>출시 소식 받기</span><b>@nesha_hq</b></a>
+  </div>
+  <div class="pnav">
+   <button type="button" class="pdot on" data-i="0" aria-label="젠틀 워시 보기" aria-pressed="true"><span>01</span><i></i></button>
+   <button type="button" class="pdot" data-i="1" aria-label="배리어 크림 보기" aria-pressed="false"><span>02</span><i></i></button>
+  </div>
+  <p class="pnote">Coming 2027 · 제품 이미지는 출시 전 3D 렌더링 가안입니다</p>
  </section>
 
  <section class="statement" aria-label="NESHA의 기준">
@@ -308,6 +416,12 @@ footer a{border-bottom:1px solid var(--line)}
   </div>
  </section>
 
+ <section class="ings" id="ingredients" aria-label="뉴질랜드 원료">
+  <div class="ings-sticky">
+   <div class="ings-head wrap"><span class="eyebrow">From New Zealand · Ingredients</span><h2 class="kd">땅에서 온 여섯 가지 후보</h2><p>스크롤하면 옆으로 넘어갑니다. 최종 처방은 샘플 테스트와 안전성 시험 뒤에 정해집니다.</p></div>
+   <div class="ings-track" id="ingTrack"><article class="ing" style="--bg:#e9dcc0;--ink2:#8a6d3b"><span class="art"><svg viewBox="0 0 60 40"><defs><radialGradient id="go" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#f4e6c6"/><stop offset=".7" stop-color="#ddc796"/><stop offset="1" stop-color="#c7ac74"/></radialGradient></defs><path d="M6 22 C 4 10 22 2 36 4 C 52 6 58 16 54 24 C 50 34 30 38 18 34 C 10 31 7 28 6 22Z" fill="url(#go)"/><path d="M14 20 C 24 14 38 14 48 18" stroke="#b99a62" stroke-width="1" fill="none" opacity=".5"/></svg></span><span class="n">01</span><h3>Colloidal Oatmeal</h3><p class="ko">콜로이달 오트밀</p><p>귀리를 아주 곱게 간 원료. 건조하고 예민한 피부를 부드럽게 감싸 주는 원료로 오래 쓰여 왔습니다.</p><span class="tag">원료 후보 · 연구 중</span></article><article class="ing" style="--bg:#f1e7d6;--ink2:#7a6243"><span class="art"><svg viewBox="0 0 60 44"><defs><radialGradient id="gc" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#f6efe1"/><stop offset="1" stop-color="#e2d5bd"/></radialGradient></defs><path d="M4 38 C 2 26 12 22 20 22 C 18 12 28 4 36 10 C 40 4 52 8 50 18 C 58 20 60 32 54 38 Z" fill="url(#gc)"/></svg></span><span class="n">02</span><h3>NZ Lanolin</h3><p class="ko">뉴질랜드 라놀린</p><p>양모에서 얻는 보습 성분. 고순도 정제 라놀린을 배리어 크림의 핵심 후보로 보고 있습니다.</p><span class="tag">원료 후보 · 연구 중</span></article><article class="ing" style="--bg:#dfe7d9;--ink2:#4a6450"><span class="art"><svg viewBox="0 0 60 30"><path d="M2 15 C 14 0 40 0 58 15 C 40 30 14 30 2 15Z" fill="#7f9779"/><path d="M4 15 H56" stroke="#5f775a" stroke-width="1"/></svg></span><span class="n">03</span><h3>Harakeke</h3><p class="ko">하라케케 (뉴질랜드 아마)</p><p>뉴질랜드에 자생하는 식물. 보습을 돕는 추출물 후보로 현지 제조사와 검토하고 있습니다.</p><span class="tag">원료 후보 · 연구 중</span></article><article class="ing" style="--bg:#f3e2cf;--ink2:#8a5a2e"><span class="art"><svg viewBox="0 0 60 60"><g fill="#fffdf8" stroke="#eadfcd" stroke-width=".6"><ellipse cx="30" cy="15" rx="10" ry="13"/><ellipse cx="44" cy="25" rx="10" ry="13" transform="rotate(72 44 25)"/><ellipse cx="39" cy="42" rx="10" ry="13" transform="rotate(144 39 42)"/><ellipse cx="21" cy="42" rx="10" ry="13" transform="rotate(216 21 42)"/><ellipse cx="16" cy="25" rx="10" ry="13" transform="rotate(288 16 25)"/></g><circle cx="30" cy="30" r="6" fill="#c9965a"/><g fill="#8a5a2e"><circle cx="27" cy="28" r="1"/><circle cx="33" cy="29" r="1"/><circle cx="30" cy="33" r="1"/></g></svg></span><span class="n">04</span><h3>Mānuka</h3><p class="ko">마누카</p><p>뉴질랜드에만 피는 꽃. 꿀과 추출물의 쓰임을 세정제 소량 배합 후보로 살펴보고 있습니다.</p><span class="tag">원료 후보 · 연구 중</span></article><article class="ing" style="--bg:#e6ece6;--ink2:#4f6670"><span class="art"><svg viewBox="0 0 40 52"><defs><radialGradient id="gd" cx=".38" cy=".55" r=".7"><stop offset="0" stop-color="#ffffff" stop-opacity=".95"/><stop offset=".6" stop-color="#e3ece0" stop-opacity=".7"/><stop offset="1" stop-color="#b8c9b4" stop-opacity=".8"/></radialGradient></defs><path d="M20 2 C 30 16 38 26 38 34 A18 18 0 0 1 2 34 C 2 26 10 16 20 2Z" fill="url(#gd)"/><ellipse cx="13" cy="33" rx="4" ry="7" fill="#fff" opacity=".8"/></svg></span><span class="n">05</span><h3>Kiwi Seed Oil</h3><p class="ko">키위씨 오일</p><p>키위 씨에서 얻는 가벼운 오일. 피부에 산뜻하게 스며드는 오일 후보입니다.</p><span class="tag">원료 후보 · 연구 중</span></article><article class="ing" style="--bg:#efe6da;--ink2:#6a5a48"><span class="art"><svg viewBox="0 0 60 44"><defs><radialGradient id="gc" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#f6efe1"/><stop offset="1" stop-color="#e2d5bd"/></radialGradient></defs><path d="M4 38 C 2 26 12 22 20 22 C 18 12 28 4 36 10 C 40 4 52 8 50 18 C 58 20 60 32 54 38 Z" fill="url(#gc)"/></svg></span><span class="n">06</span><h3>Shea Butter</h3><p class="ko">시어버터</p><p>부드럽게 녹아 보습막을 만드는 버터. 배리어 크림의 질감을 위해 검토 중입니다.</p><span class="tag">원료 후보 · 연구 중</span></article></div>
+  </div>
+ </section>
  <div class="make" id="origin">
   <div class="sticky">
    <canvas id="mkcv" role="img" aria-label="NESHA 젠틀 워시 펌프와 배리어 크림 튜브. 펌프를 누르면 거품이, 튜브에서는 크림이 접시 위에 담기는 장면"></canvas>
@@ -383,10 +497,10 @@ footer a{border-bottom:1px solid var(--line)}
  <section id="lines">
   <div class="wrap">
    <div class="rv"><span class="eyebrow">Lines</span><h2 class="sec kd">하나의 순한 기준, 세 가지 피부</h2></div>
-   <div class="lines">
-    <div class="line rv"><strong>N°0 Origin</strong><span>태어난 날부터, 민감하고 건조한 아기 피부를 위해</span><span class="pill first">FIRST · 2027</span></div>
-    <div class="line rv"><strong>N°1 Clarity</strong><span>트러블이 고민인 성인 피부를 위한 순하고 차분한 세정</span><span class="pill">SOON</span></div>
-    <div class="line rv"><strong>N°3 Harmony</strong><span>아기 기준 그대로, 온 가족이 함께</span><span class="pill">SOON</span></div>
+   <div class="shelf">
+    <article class="shelf-c rv" style="--c:#c9d6c1;--c2:#a9bb9f"><span class="pill first">FIRST · 2027</span><strong>N°0<br>Origin</strong><p>태어난 날부터, 민감하고 건조한 아기 피부를 위해</p><span class="arr">젠틀 워시 · 배리어 크림</span></article>
+    <article class="shelf-c rv" style="--c:#d6e0e2;--c2:#b6c6ca"><span class="pill">SOON</span><strong>N°1<br>Clarity</strong><p>트러블이 고민인 성인 피부를 위한 순하고 차분한 세정</p><span class="arr">뉴질랜드 천연 비누</span></article>
+    <article class="shelf-c rv" style="--c:#ece0c8;--c2:#d9c7a3"><span class="pill">SOON</span><strong>N°3<br>Harmony</strong><p>아기 기준 그대로, 온 가족이 함께</p><span class="arr">가족용 대용량</span></article>
    </div>
   </div>
  </section>
@@ -537,6 +651,25 @@ footer a{border-bottom:1px solid var(--line)}
   $('mkMeter').style.width=(Pd*100).toFixed(1)+'%';card.classList.toggle('on',Pd>.955);make.classList.toggle('end',Pd>.955);
   requestAnimationFrame(loop)}
  requestAnimationFrame(loop);
+})();
+</script>
+<script>
+/* product stage, ingredient rail, pointer drift */
+(function(){
+ var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ var st=document.getElementById('products');if(!st)return;
+ var prods=[].slice.call(st.querySelectorAll('.prod')),infos=[].slice.call(st.querySelectorAll('.pi')),dots=[].slice.call(st.querySelectorAll('.pdot'));
+ var HOLD=7000,cur=0,t=null,auto=!RM;document.documentElement.style.setProperty('--hold',HOLD/1000+'s');
+ function show(i){cur=i;st.dataset.p=i;[prods,infos].forEach(function(a){a.forEach(function(el,j){el.classList.toggle('on',j===i);if(el.classList.contains('prod'))el.setAttribute('aria-hidden',j===i?'false':'true')})});
+  dots.forEach(function(d,j){d.classList.toggle('on',j===i);d.setAttribute('aria-pressed',j===i?'true':'false');var b=d.querySelector('i');b.style.animation='none';void b.offsetWidth;b.style.animation=''});
+  clearTimeout(t);if(auto)t=setTimeout(function(){show((cur+1)%prods.length)},HOLD)}
+ dots.forEach(function(d){d.addEventListener('click',function(){auto=false;st.classList.add('paused');show(+d.dataset.i)})});
+ st.addEventListener('focusin',function(){clearTimeout(t)});
+ show(0);
+ if(!RM&&matchMedia('(pointer:fine)').matches){st.addEventListener('pointermove',function(e){var r=st.getBoundingClientRect();st.style.setProperty('--mx',((e.clientX-r.left)/r.width-.5).toFixed(3));st.style.setProperty('--my',((e.clientY-r.top)/r.height-.5).toFixed(3))})}
+ var sec=document.getElementById('ingredients'),tr=document.getElementById('ingTrack');
+ if(sec&&tr&&!RM){function rail(){var r=sec.getBoundingClientRect(),span=r.height-innerHeight,p=Math.max(0,Math.min(1,-r.top/Math.max(1,span)));var max=tr.scrollWidth-innerWidth+80;tr.style.transform='translate3d('+(-p*Math.max(0,max)).toFixed(1)+'px,0,0)'}
+  addEventListener('scroll',rail,{passive:true});addEventListener('resize',rail);rail()}
 })();
 </script>
 </body>

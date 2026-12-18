@@ -333,6 +333,33 @@ footer a{border-bottom:1px solid var(--line)}
  .shelf{grid-template-columns:1fr}.shelf-c{min-height:280px}
 }
 @media (prefers-reduced-motion:reduce){.pimg,.fl svg{animation:none}.ings{height:auto}.ings-sticky{position:relative;height:auto;padding:100px 0}.ings-track{overflow-x:auto;transform:none!important;padding-bottom:16px}}
+
+/* ===== soap collection ===== */
+.soapc{background:var(--paper);padding:150px 0 130px}
+.soapc .top{display:grid;grid-template-columns:1.1fr 1fr;gap:60px;align-items:end;margin-bottom:56px}
+.soapc h2{font-size:clamp(32px,3.8vw,56px);margin:16px 0 0}
+.soapc .lead{color:var(--soft);font-size:15.5px;max-width:32em}
+.bars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.bar{border-radius:24px;background:linear-gradient(170deg,var(--c),var(--cream));padding:18px 22px 26px;display:flex;flex-direction:column;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.bar:hover{transform:translateY(-6px)}
+.bar img{width:100%;height:auto;display:block;margin:-6px 0 4px;filter:drop-shadow(0 22px 20px rgba(31,42,36,.16))}
+.bar .n{font-family:var(--serif);font-size:14px;letter-spacing:.16em;color:var(--sage-deep)}
+.bar h3{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.05;margin:6px 0 2px}
+.bar .ko{font-size:13.5px;color:var(--soft);font-weight:500}
+.bar p{font-size:14.5px;color:#3e4a43;line-height:1.7;margin:12px 0 14px}
+.bar .bi{font-size:12.5px;color:var(--ink);border-top:1px dashed rgba(31,42,36,.2);padding-top:12px;margin-top:auto}
+.bar .bi b{display:block;font-size:11px;letter-spacing:.14em;color:var(--sage-deep);font-weight:600;margin-bottom:3px}
+.bar .for{display:inline-block;margin-top:10px;font-size:11.5px;font-weight:600;padding:5px 11px;border-radius:999px;background:rgba(251,249,244,.8);color:var(--sage-deep);align-self:flex-start}
+.bar.sig{outline:1px solid #c9a96e;outline-offset:-1px}
+.bar.sig .n::after{content:" · SIGNATURE";color:#8a6d3b}
+.craft{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:44px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.craft div{padding:22px 18px}.craft div+div{border-left:1px solid var(--line)}
+.craft b{display:block;font-family:var(--serif);font-weight:400;font-size:26px;line-height:1.1}
+.craft span{font-size:13px;color:var(--soft)}
+.soapc .fine{margin-top:18px;font-size:12.5px;color:var(--soft)}
+@media (max-width:1020px){.bars{grid-template-columns:repeat(2,minmax(0,1fr))}.craft{grid-template-columns:repeat(2,1fr)}.craft div:nth-child(3){border-left:0}}
+@media (max-width:860px){.soapc{padding:100px 0 90px}.soapc .top{grid-template-columns:1fr;gap:18px}.bars{gap:12px}.bar{padding:12px 14px 18px}.bar h3{font-size:24px}.bar p{font-size:13.5px}}
+@media (max-width:540px){.bars{grid-template-columns:1fr}.bar{display:grid;grid-template-columns:42% 1fr;column-gap:12px;align-items:start}.bar img{grid-row:1/span 6;margin:0}.bar p{margin:6px 0 8px}.bar .for{justify-self:start}}
 </style>
 </head>
 <body>
@@ -341,6 +368,7 @@ footer a{border-bottom:1px solid var(--line)}
   <a class="logo" href="#top" aria-label="NESHA 홈">NESHA</a>
   <ul>
    <li><a href="#products">Products</a></li>
+   <li><a href="#soap">Soap</a></li>
    <li><a href="#ingredients">Ingredients</a></li>
    <li><a href="#story">Story</a></li>
    <li><a href="#promise">Promise</a></li>
@@ -351,6 +379,7 @@ footer a{border-bottom:1px solid var(--line)}
  </div>
  <nav class="mnav" id="mnav" aria-label="모바일 메뉴" hidden>
   <a href="#products">Products <span>천연 비누 · 기초 · 아기 라인</span></a>
+  <a href="#soap">Soap <span>천연 비누 컬렉션</span></a>
   <a href="#story">Story <span>브랜드 이야기</span></a>
   <a href="#promise">Promise <span>약속</span></a>
   <a href="#ritual">Ritual <span>사용법</span></a>
@@ -402,7 +431,7 @@ footer a{border-bottom:1px solid var(--line)}
    <img class="pimg" src="p_wash.png" alt="NESHA N°0 Origin 젠틀 워시 펌프 용기 (출시 전 렌더링)" width="900" height="1300" loading="lazy">
   </div>
   <div class="pinfo">
-   <div class="pi p0 on"><span class="eyebrow">NESHA — 01 · 천연 비누</span><h1><span class="display">Natural Soap</span><span class="ko">천연 비누</span></h1><p>뉴질랜드 원료를 담아 천천히 굳힌 천연 비누. 얼굴과 몸을 순하게 씻어 내도록 처방을 연구하고 있습니다.</p><ul class="chips"><li>바 타입 (예정)</li><li>뉴질랜드 제조 파트너</li><li>오트 · 마누카 (원료 후보)</li></ul></div>
+   <div class="pi p0 on"><span class="eyebrow">NESHA — 01 · 천연 비누</span><h1><span class="display">Natural Soap</span><span class="ko">천연 비누</span></h1><p>뉴질랜드 원료를 담아 천천히 굳힌 천연 비누. 얼굴과 몸을 순하게 씻어 내도록 처방을 연구하고 있습니다.</p><ul class="chips"><li>프리미엄 4종 컬렉션</li><li>콜드 프로세스 (계획)</li><li>오트 · 마누카 (원료 후보)</li></ul></div>
    <div class="pi p1"><span class="eyebrow">NESHA — 02 · 기초 화장품</span><h1><span class="display">Daily Cream</span><span class="ko">데일리 크림</span></h1><p>씻은 뒤 매일 바르는 기본 보습. 건조해지기 쉬운 피부를 위해 뉴질랜드 라놀린과 오트를 연구하고 있습니다.</p><ul class="chips"><li>100ml 튜브 (예정)</li><li>온 가족 데일리</li><li>NZ 라놀린 · 시어버터 (원료 후보)</li></ul></div>
    <div class="pi p2"><span class="eyebrow">NESHA — 03 · 아기 라인 N°0 Origin</span><h1><span class="display">Gentle Wash</span><span class="ko">젠틀 워시 · 아기 라인</span></h1><p>가장 예민한 아기 피부를 위해 따로 만드는 라인. 향료 없이, 약산성을 목표로 한 순한 거품입니다.</p><ul class="chips"><li>250ml 펌프 (예정)</li><li>무향료 · 무색소</li><li>콜로이달 오트밀</li></ul></div>
    <a class="pcta" href="https://www.instagram.com/nesha_hq/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg><span>출시 소식 받기</span><b>@nesha_hq</b></a>
@@ -415,6 +444,23 @@ footer a{border-bottom:1px solid var(--line)}
   <p class="pnote">Coming 2027 · 제품 이미지는 출시 전 3D 렌더링 가안입니다</p>
  </section>
 
+
+ <section class="soapc" id="soap" aria-label="NESHA 천연 비누 컬렉션">
+  <div class="wrap">
+   <div class="top">
+    <div class="rv"><span class="eyebrow">The Soap Collection · Natural Soap</span><h2 class="kd">네 개의 비누,<br>하나의 기준</h2></div>
+    <p class="lead rv">천천히 만들고, 충분히 기다린 비누. 뉴질랜드에서 온 원료를 한 장에 하나씩 담아, 피부에 맞게 고를 수 있게 했습니다.</p>
+   </div>
+   <div class="bars"><article class="bar rv" style="--c:#eee7da"><img src="soap/pure.png" alt="NESHA Pure 비누 (출시 전 렌더링)" width="640" height="500" loading="lazy"><span class="n">01</span><h3>Pure</h3><span class="ko">퓨어 · 무향</span><p>향도 색도 더하지 않은, 가장 기본의 비누. 처음 NESHA를 만난다면 여기서부터.</p><div class="bi"><b>원료 후보</b>NZ 라놀린 · 시어버터 · 올리브 오일</div><span class="for">민감한 피부</span></article><article class="bar rv" style="--c:#e6d6b5"><img src="soap/oat.png" alt="NESHA Oat &amp; Goat Milk 비누 (출시 전 렌더링)" width="640" height="500" loading="lazy"><span class="n">02</span><h3>Oat &amp; Goat Milk</h3><span class="ko">오트 &amp; 산양유</span><p>곱게 간 귀리와 산양유의 부드러운 거품이 건조한 피부를 감쌉니다.</p><div class="bi"><b>원료 후보</b>콜로이달 오트밀 · 뉴질랜드 산양유</div><span class="for">건조한 피부</span></article><article class="bar rv sig" style="--c:#e9c48c"><img src="soap/manuka.png" alt="NESHA Mānuka Honey 비누 (출시 전 렌더링)" width="640" height="500" loading="lazy"><span class="n">03</span><h3>Mānuka Honey</h3><span class="ko">마누카 허니</span><p>뉴질랜드에만 피는 꽃의 꿀을 담았습니다. NESHA를 대표하는 한 장.</p><div class="bi"><b>원료 후보</b>마누카 꿀 · 뉴질랜드 밀랍</div><span class="for">모든 피부</span></article><article class="bar rv" style="--c:#c5cdbf"><img src="soap/clay.png" alt="NESHA Thermal Clay 비누 (출시 전 렌더링)" width="640" height="500" loading="lazy"><span class="n">04</span><h3>Thermal Clay</h3><span class="ko">서멀 클레이</span><p>땅이 숨 쉬던 로토루아의 기억. 맑고 개운하게 씻어 냅니다.</p><div class="bi"><b>원료 후보</b>뉴질랜드 지열 클레이 · 키위씨 오일</div><span class="for">지성 · 복합성 피부</span></article></div>
+   <div class="craft rv">
+    <div><b>Cold Process</b><span>저온에서 천천히 굳히는 방식</span></div>
+    <div><b>6 Weeks</b><span>충분히 숙성한 뒤 내놓습니다</span></div>
+    <div><b>Hand-cut 120g</b><span>한 장씩 손으로 자른 바</span></div>
+    <div><b>Paper Band</b><span>숲색 종이 띠지로 감싼 포장</span></div>
+   </div>
+   <p class="fine">제조 방식·숙성 기간·중량은 계획이며, 원료와 처방은 샘플 테스트와 안전성 시험 뒤에 확정됩니다. 아기 피부에는 약산성으로 따로 만드는 N°0 Origin 젠틀 워시를 권합니다. 제품 이미지는 출시 전 3D 렌더링입니다.</p>
+  </div>
+ </section>
  <section class="statement" aria-label="NESHA의 기준">
   <div class="wrap">
    <span class="eyebrow rv">Measured gentleness</span>
@@ -505,7 +551,7 @@ footer a{border-bottom:1px solid var(--line)}
   <div class="wrap">
    <div class="rv"><span class="eyebrow">Lines</span><h2 class="sec kd">천연 비누에서 기초까지, 온 가족의 순한 하루</h2></div>
    <div class="shelf">
-    <article class="shelf-c rv" style="--c:#c9d6c1;--c2:#a9bb9f"><span class="pill first">FIRST · 2027</span><strong>Natural<br>Soap</strong><p>뉴질랜드 원료로 만드는 얼굴·몸 천연 비누</p><span class="arr">천연 비누</span></article>
+    <article class="shelf-c rv" style="--c:#c9d6c1;--c2:#a9bb9f"><span class="pill first">FIRST · 2027</span><strong>Natural<br>Soap</strong><p>뉴질랜드 원료로 만드는 얼굴·몸 천연 비누</p><span class="arr">Pure · Oat &amp; Goat Milk · Mānuka Honey · Thermal Clay</span></article>
     <article class="shelf-c rv" style="--c:#ece0c8;--c2:#d9c7a3"><span class="pill first">FIRST · 2027</span><strong>Daily<br>Skincare</strong><p>씻은 뒤 매일 쓰는 온 가족 기초 화장품</p><span class="arr">데일리 크림 · 로션</span></article>
     <article class="shelf-c rv" style="--c:#d6e0e2;--c2:#b6c6ca"><span class="pill">BABY LINE</span><strong>N°0<br>Origin</strong><p>가장 예민한 아기 피부를 위한 라인</p><span class="arr">젠틀 워시 · 배리어 크림</span></article>
    </div>

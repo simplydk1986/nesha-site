@@ -393,6 +393,26 @@ h1 .l{padding-bottom:.2em;margin-bottom:-.14em}
 
 .story h2{line-height:1.22;letter-spacing:-.01em}
 .story h2 i{font-style:normal;display:inline-block;margin-top:.08em}
+
+.mk-steps li small{transition:max-height .8s ease,opacity .8s ease;opacity:0}.mk-steps li.on small{opacity:1;line-height:1.7;max-height:130px}
+.mk-steps li span{transition:color .6s}
+
+/* Origin storytelling v2: one chapter at a time */
+.make{height:720vh}
+.mk-panel h2{margin:16px 0 12px}
+.mk-panel>p{margin-bottom:34px}
+.mk-idx{display:flex;align-items:center;gap:14px;font-family:var(--serif);font-style:italic;font-size:15px;color:var(--soft);margin-bottom:22px}
+.mk-idx #mkNo{color:var(--sage-deep)}
+.mk-idx i{flex:1;max-width:160px;height:1px;background:#cfd6c8;position:relative}
+.mk-idx i b{position:absolute;left:0;top:0;height:1px;width:25%;background:var(--sage-deep);transition:width .9s cubic-bezier(.2,.7,.2,1)}
+.mk-steps{display:grid;border:0;min-height:150px}
+.mk-steps li{grid-area:1/1;display:block;border:0;padding:0;opacity:0;transform:translateY(14px);transition:opacity .9s ease,transform 1.1s cubic-bezier(.2,.7,.2,1);color:var(--ink)}
+.mk-steps li.on{opacity:1;transform:none}
+.mk-steps li b{display:none}
+.mk-steps span{display:block;font-family:"MaruBuriLight","MaruBuri",serif;font-size:clamp(22px,2vw,28px);line-height:1.4;letter-spacing:-.01em}
+.mk-steps small,.mk-steps li.on small{max-height:none;margin-top:14px;font-family:inherit;font-size:14.5px;line-height:1.8;color:var(--soft);letter-spacing:0}
+.mk-steps small{font-family:var(--sans,inherit)}
+@media (max-width:860px){.mk-idx{display:none}.mk-steps{min-height:0}.mk-steps li{display:none;transform:none}.mk-steps li.on{display:block}.mk-steps span{font-size:17px}.mk-steps small{margin-top:4px;font-size:13px;line-height:1.6}}
 </style>
 </head>
 <body>
@@ -512,17 +532,18 @@ h1 .l{padding-bottom:.2em;margin-bottom:-.14em}
  </section>
  <div class="make" id="origin">
   <div class="sticky">
-   <canvas id="mkcv" role="img" aria-label="NESHA Gentle Wash 펌프와 Barrier Cream 튜브. 펌프를 누르면 거품이, 튜브에서는 크림이 접시 위에 담기는 장면"></canvas>
+   <canvas id="mkcv" role="img" aria-label="NESHA Gentle Wash와 Barrier Cream. 카메라가 천천히 돌아가며 펌프를 누르고, 거품과 크림이 접시에 담기는 장면"></canvas>
    <div class="shade"></div>
    <div class="mk-panel">
     <span class="eyebrow">Baby line · N°0 Origin</span>
-    <h2 class="kd">아기 피부를 위한<br>첫 두 가지</h2>
-    <p>스크롤을 천천히 내려 보세요. 씻고 바르는, 아기의 첫 루틴을 담았습니다.</p>
+    <h2 class="kd">하루의 처음,<br>씻고 바르는 시간</h2>
+    <p>아기와 함께하는 하루의 처음을 네 장면에 담았습니다. 천천히 내려 보세요.</p>
+    <div class="mk-idx" aria-hidden="true"><span id="mkNo">01</span><i><b id="mkBar"></b></i><span>04</span></div>
     <ol class="mk-steps" id="mkSteps">
-     <li><b>i</b><span>아기 라인 두 제품<small>Gentle Wash와 Barrier Cream, 아기 피부의 기본 두 단계</small></span></li>
-     <li><b>ii</b><span>펌프를 한 번<small>한 손으로 누르는 펌프. 아기를 안은 채로도 편하게</small></span></li>
-     <li><b>iii</b><span>부드러운 거품<small>향료 없이, 약산성으로 순하게 씻어 냅니다</small></span></li>
-     <li><b>iv</b><span>보드라운 크림<small>라놀린·오트 등 뉴질랜드 원료를 연구하고 있습니다</small></span></li>
+     <li><b>i</b><span>두 가지면 충분합니다<small>따뜻한 물을 받고 작은 수건을 펼칩니다. 준비물은 Gentle Wash와 Barrier Cream, 두 가지입니다.</small></span></li>
+     <li><b>ii</b><span>한 손으로, 한 번<small>다른 한 손은 아기를 안고 있으니까요. 펌프는 한 번만 누르면 됩니다.</small></span></li>
+     <li><b>iii</b><span>몽글한 거품으로<small>향을 더하지 않은 약산성 거품이 접히는 곳까지 순하게 닦아 냅니다.</small></span></li>
+     <li><b>iv</b><span>마지막은 크림으로<small>물기를 톡톡 닦고 보드랍게 감싸 줍니다. 뉴질랜드 라놀린과 오트를 원료 후보로 연구하고 있습니다.</small></span></li>
     </ol>
    </div>
    <div class="mk-card" id="mkCard" aria-live="polite">
@@ -724,7 +745,7 @@ h1 .l{padding-bottom:.2em;margin-bottom:-.14em}
  addEventListener('resize',size);size();
  function place(im){var W=cv.width,H=cv.height,iw=im.naturalWidth,ih=im.naturalHeight;
   if(W/H<0.9){var s=Math.max(W/iw*1.6,H/ih*.62),w=iw*s,h=ih*s;return[(W-w)/2,H*.5-h*.5,w,h]}
-  var wide=W/H>1.25,L=wide?W*.28:0,RW=W-L,s2=Math.max(RW/iw,H/ih),w2=iw*s2,h2=ih*s2;return[L+(RW-w2)/2,(H-h2)/2,w2,h2]}
+  var wide=W/H>1.25,L=wide?W*.28:0,s2=Math.max(W/iw,H/ih)*1.02,w2=iw*s2,h2=ih*s2;return[(W-w2)/2+L*.5,(H-h2)/2+H*.02,w2,h2]}
  var edge=null;function sample(im){try{var c=document.createElement('canvas');c.width=8;c.height=64;var x=c.getContext('2d');x.drawImage(im,0,0,8,64);var t=x.getImageData(4,1,1,1).data,b=x.getImageData(4,62,1,1).data;edge=['rgb('+t[0]+','+t[1]+','+t[2]+')','rgb('+b[0]+','+b[1]+','+b[2]+')']}catch(e){}}
  function draw(i){var im=frames[i];if(!im||!im.naturalWidth){for(var k=1;k<N;k++){var a=frames[i-k],b=frames[i+k];if(a&&a.naturalWidth){im=a;break}if(b&&b.naturalWidth){im=b;break}}}if(!im||!im.naturalWidth)return;
   if(!edge)sample(im);var r=place(im),W=cv.width,H=cv.height,t0=edge?edge[0]:'rgb(223,226,215)',b0=edge?edge[1]:'rgb(229,230,222)';
@@ -735,9 +756,9 @@ h1 .l{padding-bottom:.2em;margin-bottom:-.14em}
    im.onerror=function(){if(i===0)make.classList.add('noimg')};im.src=BASE+String(i+1).padStart(3,'0')+'.jpg';frames[i]=im})}
  new IntersectionObserver(function(es){if(es[0].isIntersecting)load()},{rootMargin:'1400px 0px'}).observe(make);
  function prog(){var r=make.getBoundingClientRect(),span=r.height-innerHeight;return Math.max(0,Math.min(1,-r.top/Math.max(1,span)))}
- function loop(){Pp=prog();Pd+=(Pp-Pd)*.18;if(Math.abs(Pp-Pd)<.0004)Pd=Pp;
-  var idx=Math.round(Pd*(N-1));if(idx!==lastIdx){draw(idx);lastIdx=idx}
-  var k=-1;for(var i=0;i<4;i++)if(Pd>=WIN[i]&&Pd<WIN[i+1])k=i;steps.forEach(function(li,i){li.classList.toggle('on',i===k)});
+ function loop(){Pp=prog();Pd+=(Pp-Pd)*.09;if(Math.abs(Pp-Pd)<.0004)Pd=Pp;
+  var fx=Pd*(N-1),idx=Math.floor(fx),fr=+(fx-idx).toFixed(2),key=idx+fr;if(key!==lastIdx){draw(idx);var nb=frames[Math.min(N-1,idx+1)];if(fr>0&&nb&&nb.naturalWidth){var r2=place(nb);cx.globalAlpha=fr;cx.drawImage(nb,r2[0],r2[1],r2[2],r2[3]);cx.globalAlpha=1}lastIdx=key}
+  var k=-1;for(var i=0;i<4;i++)if(Pd>=WIN[i]&&Pd<WIN[i+1])k=i;steps.forEach(function(li,i){li.classList.toggle('on',i===k)});if(k>=0){$('mkNo').textContent='0'+(k+1);$('mkBar').style.width=((k+1)*25)+'%'}
   $('mkMeter').style.width=(Pd*100).toFixed(1)+'%';card.classList.toggle('on',Pd>.955);make.classList.toggle('end',Pd>.955);
   requestAnimationFrame(loop)}
  requestAnimationFrame(loop);

@@ -596,6 +596,22 @@ h1 .l{padding-bottom:.2em;margin-bottom:-.14em}
 .ing-dots i.on{width:22px;border-radius:3px;background:var(--ink)}
 .ing-dots span{margin-left:8px;font-size:12px;letter-spacing:.12em;color:var(--soft);font-variant-numeric:tabular-nums}
 }
+
+/* desktop: card below scene so photo stays clear */
+@media (min-width:861px){
+#origin .sticky{height:auto!important;min-height:0!important;overflow:visible!important;padding-bottom:72px}
+#origin .mk-ph{position:relative!important;inset:auto!important;height:min(82vh,760px);min-height:560px}
+#origin .shade{bottom:auto!important;height:min(82vh,760px);min-height:560px}
+#origin .mk-panel{top:0!important;transform:none!important;padding-top:clamp(64px,9vh,96px)}
+#origin .mk-card{position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;transform:none!important;width:auto!important;max-width:1200px;margin:28px max(40px,calc((100vw - 1280px)/2 + 40px)) 0!important;padding:28px 32px!important;display:grid;grid-template-columns:minmax(250px,1fr) minmax(0,1.25fr) minmax(250px,.85fr);grid-template-rows:auto auto auto 1fr;column-gap:0;align-items:start;backdrop-filter:none;background:#fbf9f4}
+#origin .mk-card .tabs{grid-column:1;grid-row:1;margin-bottom:16px;max-width:300px}
+#origin .mk-card .eyebrow{grid-column:1;grid-row:2}
+#origin .mk-card h3{grid-column:1;grid-row:3}
+#origin .mk-card .ko{grid-column:1;grid-row:4;margin-bottom:0}
+#origin .mk-card dl{grid-column:2;grid-row:1/5;align-self:center;border-block:0!important;border-inline:1px dashed var(--line);padding:4px 32px!important;margin:0 32px}
+#origin .mk-card .soon2{grid-column:3;grid-row:1/4;align-self:center;margin-top:0}
+#origin .mk-card .tiny{grid-column:3;grid-row:4;margin-top:6px}
+}
 </style>
 </head>
 <body>
@@ -755,7 +771,7 @@ h1 .l{padding-bottom:.2em;margin-bottom:-.14em}
     <figure class="story-ph rv"><img src="/img/hands.jpg" alt="아기의 작은 손을 감싸 쥔 엄마의 두 손 (이미지 가안)" width="1000" height="1250" loading="lazy"></figure>
    </div>
    <div class="cols">
-    <div class="rv"><span class="eyebrow">01 · 처음 그대로</span><h3>갓 태어난 아기 같은 자연</h3><p>처음 만난 뉴질랜드의 자연은 갓 태어난 아기 같았습니다. 끝없는 호수와 김이 피어오르는 땅, 아무것도 꾸미지 않은 바다. 넓은데 섬세했고, 거친데 순했습니다. 그 처음 그대로를, 내 아이에게 주고 싶었습니다.</p></div>
+    <div class="rv"><span class="eyebrow">01 · 처음 그대로</span><h3>처음 그대로의 자연</h3><p>뉴질랜드의 자연을 처음 마주했을 때, 갓 태어난 아이를 처음 품에 안던 날이 떠올랐습니다. 끝없이 맑은 호수, 김이 피어오르는 땅, 꾸밈없는 바다. 크고 넓은데도 한없이 순했습니다. 그 처음의 모습 그대로를 우리 아이에게 건네고 싶었습니다.</p></div>
     <div class="rv"><span class="eyebrow">02 · 엄마의 기준</span><h3>좋은 것만, 순하게</h3><p>아이를 처음 씻기던 날, 성분표를 한참 들여다봤습니다. 좋다는 것은 많았지만, 꼭 필요한 것은 몇 가지뿐이었습니다. NESHA는 그 몇 가지로만 약산성 클렌징 바와 기초 화장품을 만듭니다. 아이에게 순하면, 엄마에게도 아빠에게도 순하니까요.</p></div>
     <div class="rv"><span class="eyebrow">03 · 온 가족의 하루</span><h3>처음의 순함을, 오래</h3><p>아이가 자라면 욕실 선반의 병도 하나둘 늘어납니다. NESHA는 그 선반을 다시 단순하게 만들고 싶었습니다. 아기의 첫 목욕에서 시작해 엄마·아빠의 세안, 아이의 등굣길 보습까지. 온 가족이 같은 바와 같은 병을 나눠 쓰며, 처음의 순함이 오래 이어지는 하루를 꿈꿉니다.</p></div>
    </div>
